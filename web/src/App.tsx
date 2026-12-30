@@ -1,26 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
-type ServerStatus = 'loading' | 'ok' | 'error'
-
-const statusLabels: Record<ServerStatus, string> = {
-  loading: 'Connexion au serveur…',
-  ok: 'Le serveur est prêt.',
-  error: 'Le serveur ne répond pas.',
-}
+// The catalog does not exist yet: the only film is media/films/1.mp4.
+const videoUrl = '/api/films/1/video'
 
 export function App() {
-  const [status, setStatus] = useState<ServerStatus>('loading')
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((response) => setStatus(response.ok ? 'ok' : 'error'))
-      .catch(() => setStatus('error'))
-  }, [])
+  const [failed, setFailed] = useState(false)
 
   return (
     <main>
       <h1>MoviePlus</h1>
-      <p role="status">{statusLabels[status]}</p>
+      {failed ? (
+        <p role="alert">
+          Impossible de lire le film. Vérifiez que le fichier media/films/1.mp4 existe et qu’il est
+          au format H.264 + AAC.
+        </p>
+      ) : (
+        <video
+          src={videoUrl}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Film"
+          onError={() => setFailed(true)}
+        />
+      )}
     </main>
   )
 }

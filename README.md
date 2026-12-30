@@ -13,6 +13,12 @@ docker compose up -d --build
 
 Then open <http://localhost:3000>. Films and posters are stored in `./media`, and the database in the `app-data` Docker volume.
 
+## Add a first film
+
+Until films can be imported, place one MP4 file (H.264 video, AAC audio) by hand at `media/films/1.mp4`, then reload the page.
+
+To watch it on a phone connected to the same network, open `http://<PC-IP-address>:3000` and allow the port through the PC firewall.
+
 ## Develop
 
 Requires Node.js 24.12 or later.
