@@ -20,7 +20,7 @@ Write every issue and pull request in English (title, body and comments), even w
 ## Branches
 
 One issue = one branch, always based on `develop`, named `<type>/<issue-number>-<slug>`.
-Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`. The issue number is required: automation uses it to close the issue.
+Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`. The issue number is required: it links the branch to its issue.
 
 Check for an existing branch with `gh issue develop --list <N>`. If there is none, create it:
 
@@ -42,10 +42,10 @@ Never commit directly to `main` or `develop`.
 
 | Source | Target | Merge |
 |---|---|---|
-| Issue branch | `develop` | Automatic |
+| Issue branch | `develop` | Manual, with `gh`, once the checks pass |
 | `develop` | `main` | Manual: stable release, only when the user asks |
 
-Before opening a pull request, run the available checks and push the branch. **Opening a non-draft pull request to `develop` merges it immediately**, so use `--draft` for unfinished work, then `gh pr ready` once it is complete.
+Before opening a pull request, run the available checks and push the branch. Use `--draft` for unfinished work, then `gh pr ready` once it is complete.
 
 ```bash
 gh pr create --base develop --head <branch> --title "<title>" --body-file <file>
@@ -53,7 +53,16 @@ gh pr create --base develop --head <branch> --title "<title>" --body-file <file>
 
 For issue branches, always pass `--base develop`: the default branch is `main`. Body: `## Summary`, `## Testing` (what was actually run), then `Closes #<N>`.
 
-After opening it, confirm the result with `gh pr view <PR> --json state` and `gh issue view <N> --json state`.
+Then merge it and close the issue from the owner's account. GitHub does not close the issue itself, because `Closes #N` only works on the default branch:
+
+```bash
+gh pr merge <PR> --merge
+gh issue close <N> --comment "Merged into develop by #<PR>."
+```
+
+On a conflict, merge `origin/develop` into the branch, resolve, push, and merge again.
+
+Confirm the result with `gh pr view <PR> --json state` and `gh issue view <N> --json state`.
 
 ## Releases
 
@@ -65,10 +74,6 @@ gh pr create --base main --head develop --title "Release: <summary>" --body-file
 
 List the included changes and their issues in the body. Merge with a merge commit (`gh pr merge <PR> --merge`), never squash, and never delete `develop`.
 
-## Auto-merge
+## Attribution
 
-`.github/workflows/auto-merge-develop.yml` merges the pull request and closes the issue.
-
-- On a conflict the workflow fails. Merge `origin/develop` into the branch, resolve, and push: the workflow runs again.
-- If GitHub refuses the merge because the pull request changes `.github/workflows/`, merge it with `gh pr merge <PR> --merge` and close the issue with `gh issue close <N>`.
-- When adding CI, make it a job in that workflow and add it to the merge job's `needs`. Otherwise pull requests merge before the checks finish.
+Loris01100 is the only author of commits, issues, pull requests and merges. Never add `Co-Authored-By` trailers or "Generated with" lines, and do not let a workflow merge pull requests or close issues.
