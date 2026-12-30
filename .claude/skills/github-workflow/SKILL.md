@@ -43,7 +43,7 @@ Never commit directly to `main` or `develop`.
 | Source | Target | Merge |
 |---|---|---|
 | Issue branch | `develop` | Automatic |
-| `main` | `develop` | Manual, only when the user asks |
+| `develop` | `main` | Manual: stable release, only when the user asks |
 
 Before opening a pull request, run the available checks and push the branch. **Opening a non-draft pull request to `develop` merges it immediately**, so use `--draft` for unfinished work, then `gh pr ready` once it is complete.
 
@@ -51,9 +51,19 @@ Before opening a pull request, run the available checks and push the branch. **O
 gh pr create --base develop --head <branch> --title "<title>" --body-file <file>
 ```
 
-Always pass `--base develop`: the default branch is `main`. Body: `## Summary`, `## Testing` (what was actually run), then `Closes #<N>`.
+For issue branches, always pass `--base develop`: the default branch is `main`. Body: `## Summary`, `## Testing` (what was actually run), then `Closes #<N>`.
 
 After opening it, confirm the result with `gh pr view <PR> --json state` and `gh issue view <N> --json state`.
+
+## Releases
+
+A release is a pull request from `develop` to `main`. Open it only when the user asks, and never merge it without their explicit approval.
+
+```bash
+gh pr create --base main --head develop --title "Release: <summary>" --body-file <file>
+```
+
+List the included changes and their issues in the body. Merge with a merge commit (`gh pr merge <PR> --merge`), never squash, and never delete `develop`.
 
 ## Auto-merge
 
