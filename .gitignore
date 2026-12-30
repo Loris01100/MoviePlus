@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Films and posters (root folder only: server/media/ is source code)
+/media/
