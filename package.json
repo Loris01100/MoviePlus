@@ -1,0 +1,15 @@
+{
+  "name": "movieplus",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.12" },
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test -w server",
+    "start": "npm start -w server"
+  }
+}

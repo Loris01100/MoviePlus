@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    volumes:
+      - app-data:/data # SQLite database
+      - ./media:/media # films and posters
+    restart: unless-stopped
+
+volumes:
+  app-data:
