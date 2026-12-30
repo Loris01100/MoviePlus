@@ -13,6 +13,7 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
+ENV MEDIA_ROOT=/media
 COPY package.json package-lock.json ./
 COPY server/package.json server/
 COPY web/package.json web/
